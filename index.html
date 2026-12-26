@@ -7,9 +7,9 @@
     <meta name="description" content="CozyGM 在线 3D 解压游戏合集。体验激光除锈、高压水洗、汽车精洗、修蹄、超声波洗牙等 15 款清理游戏。">
     <title>激光除锈 · CozyGM 解压游戏</title>
     <link rel="icon" href="data:,">
-    <script type="module" crossorigin src="./assets/index-CdV2Oa5L.js"></script>
+    <script type="module" crossorigin src="./assets/index-V-8X079q.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/shaders-D7A5D6J_.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DM_zwLRh.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CYtfrUv4.css">
   </head>
   <body>
     <header>
@@ -49,6 +49,7 @@
         <div id="meter" role="progressbar" aria-label="清洁进度" aria-valuenow="0"><div></div></div>
         <div id="depth" hidden></div>
       </section>
+      <div id="zones" role="group" aria-label="作业区域与对比" hidden></div>
       <div id="steps" role="group" aria-label="工序与工具"></div>
       <div id="feedback" role="status" hidden></div>
       <div id="tuning" hidden>双指调工具 · 上下调倾角 · 旋转调朝向 · 捏合调力度</div>
@@ -100,6 +101,7 @@
       <button class="close icon" aria-label="关闭"><i data-icon="x"></i></button>
       <h2 id="guide-title">操作指南</h2>
       <p id="guide-info"></p>
+      <p id="zones-guide">多区关卡从全景选择区域。点「清理前」对比原貌，点「返回现场」继续操作。完成一区后在本机自动保存，重玩会清空本轮存档。</p>
       <p>沿工件扫动，青圈会移到遗漏处。检查和按压需在圈内短暂停留。满 100% 后可继续加工，或点「下一步」换工具。补齐黄圈可免扣分，最后点「查看评分」提交成品。</p>
       <p>力度条白线表示实际受力，绿色为适宜区间。加力、停留或反复扫过会增加局部深度，超过 100% 容易留下瑕疵。各工序的痕迹会累积到成品。</p>
       <p>鼠标移到工件上即可预览工具。按住鼠标中键（滚轮）固定工具落点，左右拖动转向，上拖抬高工具，下拖贴近表面。松开后保留角度，按左键开始加工。箭头指向推拉方向。</p>
@@ -125,9 +127,10 @@
     <dialog id="games" aria-labelledby="games-title">
       <div class="library-head">
         <button class="close icon" aria-label="关闭"><i data-icon="x"></i></button>
-        <h2 id="games-title">游戏合集<span id="tally"></span></h2>
+        <h2 id="games-title">游戏合集<span id="tally"></span><a id="directory-link" href="./games/">全部游戏 ↗</a></h2>
       </div>
-      <p id="switch-note" hidden>切换游戏会结束本轮，已通关记录会保留。</p>
+      <p id="switch-note" hidden>切换游戏会结束当前操作。多区关卡在本机保存已完成的区域。</p>
+      <div id="logbook"></div>
       <div id="library"></div>
     </dialog>
     <dialog id="confirm" aria-labelledby="confirm-title">
@@ -143,6 +146,7 @@
       <h2 id="win-title">除锈完成</h2>
       <div class="result"><strong id="score"></strong> 分</div>
       <div id="rank"></div>
+      <p id="daily-result" hidden></p>
       <p>用时 <span id="time"></span> · 最佳 <span id="best"></span></p>
       <div id="deductions"></div>
       <details>

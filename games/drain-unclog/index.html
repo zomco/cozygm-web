@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head><base href="../../">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#141619">
+    <meta name="description" content="下水道疏通 · 先勾走杂物，夹住发团沿半径向外拉。挂在管口时稳住钳子，越过外圈后发团会脱落。刷净黏垢后试水。">
+    <title>下水道疏通 · CozyGM 解压游戏</title>
+    <link rel="icon" href="data:,">
+    <script type="module" crossorigin src="./assets/index-V-8X079q.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/shaders-D7A5D6J_.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CYtfrUv4.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand" aria-label="CozyGM"><i data-icon="gamepad-2"></i>Cozy<span>GM</span></div>
+      <span class="divider"></span>
+      <button id="games-btn" aria-haspopup="dialog">
+        <i data-icon="layout-grid"></i>游戏合集<i data-icon="chevron-down"></i>
+      </button>
+      <nav aria-label="游戏设置">
+        <button id="sound" class="icon" aria-label="静音" title="静音" aria-pressed="false">
+          <i data-icon="volume-2"></i><i data-icon="volume-x"></i>
+        </button>
+        <button id="guide-btn" aria-label="操作指南" aria-haspopup="dialog">
+          <i data-icon="circle-help"></i><span>操作指南</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <canvas id="surface" aria-label="下水道疏通"></canvas>
+      <div id="aim" hidden></div>
+      <div id="status" role="status">正在准备场景…</div>
+      <button id="retry" hidden>重新加载</button>
+      <section class="title">
+        <h1 id="game-title">下水道疏通</h1>
+        <p id="hint" aria-live="polite">夹住发团，拖过金属外圈</p>
+        <div id="checkpoint" hidden>
+          <span id="achievement" role="status"></span>
+          <button id="advance"></button>
+        </div>
+        <div id="inspection" hidden>
+          <span id="fault-label"></span>
+          <button id="review-back">返回评分</button>
+        </div>
+      </section>
+      <section class="progress">
+        <div><span id="stage">清洁进度</span><strong><output id="percent">0</output><small>%</small></strong></div>
+        <div id="meter" role="progressbar" aria-label="清洁进度" aria-valuenow="0"><div></div></div>
+        <div id="depth" hidden></div>
+      </section>
+      <div id="zones" role="group" aria-label="作业区域与对比" hidden></div>
+      <div id="steps" role="group" aria-label="工序与工具"></div>
+      <div id="feedback" role="status" hidden></div>
+      <div id="tuning" hidden>双指调工具 · 上下调倾角 · 旋转调朝向 · 捏合调力度</div>
+      <section class="controls" aria-label="工具栏">
+        <div class="toolbar">
+          <div class="pose">
+            <label for="tilt">倾角 <output id="angle" for="tilt">40°</output></label>
+            <input id="tilt" type="range" min="10" max="90" value="40" step="1" aria-label="工具与表面夹角">
+            <button id="heading" title="点按旋转施力方向" aria-label="旋转施力方向">朝向 <span id="bearing">0°</span><b>→</b></button>
+          </div>
+          <label id="force-panel" hidden>
+            <span>力度 <output id="actual">50</output></span>
+            <span id="track"><input id="force" type="range" min="10" max="95" step="1" value="50" aria-label="施力设定"><i></i></span>
+          </label>
+          <div class="sizes" role="group" aria-labelledby="size-label">
+            <span id="size-label">光斑大小</span>
+            <div class="options">
+              <button aria-pressed="false" aria-label="小光斑" title="小光斑" data-size="0"></button>
+              <button aria-pressed="true" aria-label="中光斑" title="中光斑" data-size="1"></button>
+              <button aria-pressed="false" aria-label="大光斑" title="大光斑" data-size="2"></button>
+            </div>
+          </div>
+          <span class="divider"></span>
+          <button id="camera" title="复位视角" aria-label="复位视角">
+            <i data-icon="scan"></i><span>复位视角</span>
+          </button>
+          <span class="divider"></span>
+          <button id="restart" title="重新开始" aria-label="重新开始">
+            <i data-icon="rotate-ccw"></i><span>重新开始</span>
+          </button>
+        </div>
+        <div class="hints desktop">
+          <span><i data-icon="mouse-pointer-2"></i><span id="mouse-hint">左键拖动除锈</span></span>
+          <span><i data-icon="move"></i>中键拖动旋转工具</span>
+          <span><i data-icon="orbit"></i>右键拖动转视角</span>
+          <span><i data-icon="mouse"></i>滚轮缩放</span>
+          <span>Ctrl + 滚轮调力度</span>
+        </div>
+        <div class="hints mobile">
+          <span><i data-icon="pointer"></i><span id="touch-hint">单指拖动除锈</span></span>
+          <span><i data-icon="move"></i>双指按住调工具</span>
+        </div>
+      </section>
+      <button id="fullscreen" class="icon" title="全屏" aria-label="全屏">
+        <i data-icon="maximize"></i><i data-icon="minimize"></i>
+      </button>
+    </main>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <button class="close icon" aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="guide-title">操作指南</h2>
+      <p id="guide-info">先勾走杂物，夹住发团沿半径向外拉。挂在管口时稳住钳子，越过外圈后发团会脱落。刷净黏垢后试水。</p>
+      <p id="zones-guide">多区关卡从全景选择区域。点「清理前」对比原貌，点「返回现场」继续操作。完成一区后在本机自动保存，重玩会清空本轮存档。</p>
+      <p>沿工件扫动，青圈会移到遗漏处。检查和按压需在圈内短暂停留。满 100% 后可继续加工，或点「下一步」换工具。补齐黄圈可免扣分，最后点「查看评分」提交成品。</p>
+      <p>力度条白线表示实际受力，绿色为适宜区间。加力、停留或反复扫过会增加局部深度，超过 100% 容易留下瑕疵。各工序的痕迹会累积到成品。</p>
+      <p>鼠标移到工件上即可预览工具。按住鼠标中键（滚轮）固定工具落点，左右拖动转向，上拖抬高工具，下拖贴近表面。松开后保留角度，按左键开始加工。箭头指向推拉方向。</p>
+      <dl>
+        <div><dt id="guide-game"></dt><dd>左键或单指按住拖动</dd></div>
+        <div><dt>旋转工具</dt><dd>中键拖动，或用 Q / E 转向、W / S 调倾角</dd></div>
+        <div><dt>配合滚轮</dt><dd>Shift 倾角 · Alt 朝向 · Ctrl 力度</dd></div>
+        <div><dt>双指按住 0.35 秒</dt><dd>上下滑调倾角，旋转调朝向，张合调力度</dd></div>
+        <div><dt>旋转视角</dt><dd>右键拖动或双指同向滑动</dd></div>
+        <div><dt>调整远近</dt><dd>滚动滚轮或双指捏合</dd></div>
+        <div><dt id="guide-size"></dt><dd>点击底部圆点切换三档大小</dd></div>
+      </dl>
+      <div class="offset">
+        <label for="offset-toggle">触摸时上移准星</label>
+        <input id="offset-toggle" type="checkbox" role="switch">
+      </div>
+      <div id="distance">
+        <input id="offset" type="range" min="16" max="96" step="4" aria-label="准星上移距离">
+        <output for="offset" id="pixels"></output>
+      </div>
+      <button class="primary close">继续游戏</button>
+    </dialog>
+    <dialog id="games" aria-labelledby="games-title">
+      <div class="library-head">
+        <button class="close icon" aria-label="关闭"><i data-icon="x"></i></button>
+        <h2 id="games-title">游戏合集<span id="tally"></span><a id="directory-link" href="./games/">全部游戏 ↗</a></h2>
+      </div>
+      <p id="switch-note" hidden>切换游戏会结束当前操作。多区关卡在本机保存已完成的区域。</p>
+      <div id="logbook"></div>
+      <div id="library"></div>
+    </dialog>
+    <dialog id="confirm" aria-labelledby="confirm-title">
+      <h2 id="confirm-title">重新开始？</h2>
+      <p>本轮进度将归零，并重新生成操作区域。</p>
+      <div class="actions">
+        <button class="close">取消</button>
+        <button id="reset" class="primary">重新开始</button>
+      </div>
+    </dialog>
+    <dialog id="complete" aria-labelledby="win-title">
+      <i data-icon="sparkles"></i>
+      <h2 id="win-title">除锈完成</h2>
+      <div class="result"><strong id="score"></strong> 分</div>
+      <div id="rank"></div>
+      <p id="daily-result" hidden></p>
+      <p>用时 <span id="time"></span> · 最佳 <span id="best"></span></p>
+      <div id="deductions"></div>
+      <details>
+        <summary>本关历史排行榜 · 本机</summary>
+        <div id="leaders"></div>
+      </details>
+      <div class="actions">
+        <button class="close">欣赏成果</button>
+        <button id="again" class="primary">再玩一次</button>
+      </div>
+      <button id="next"></button>
+    </dialog>
+  </body>
+</html>
