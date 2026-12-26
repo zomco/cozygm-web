@@ -10,8 +10,36 @@
     <link rel="stylesheet" crossorigin href="./assets/index-Cu7m6Vt_.css">
   </head><body class="directory">
   <header><div class="brand">Cozy<span>GM</span></div><h1 data-en="Game Library">解压游戏合集</h1>
-    <button id="language" type="button" class="language">EN</button>
+    <button id="language" type="button" class="language" disabled>EN</button>
   </header>
+  <script>
+    const button = document.getElementById('language')
+    const description = document.querySelector('meta[name=description]')
+    const zh = description.content
+    let labels = document.querySelectorAll('[data-en]')
+    let en = false
+    try { en = localStorage.getItem('cozygm.language') === 'en' } catch {}
+    function translate() {
+      document.documentElement.lang = en ? 'en' : 'zh-CN'
+      document.title = en ? 'CozyGM · Game Library' : 'CozyGM · 在线 3D 解压游戏合集'
+      description.content = en ? 'Play 15 relaxing 3D cleaning games in your browser.' : zh
+      for (const label of labels) {
+        label.dataset.zh ??= label.textContent
+        label.textContent = en ? label.dataset.en : label.dataset.zh
+      }
+      button.title = en ? '简体中文' : 'English'
+      button.setAttribute('aria-label',button.title)
+      button.textContent = en ? '中' : 'EN'
+    }
+    button.onclick = () => {
+      en = !en
+      try { localStorage.setItem('cozygm.language',en ? 'en' : 'zh-CN') } catch {}
+      translate()
+    }
+    // The header can be interactive before the rest of the HTML arrives.
+    translate()
+    button.disabled = false
+  </script>
   <article id="library"><section><h2 data-en="Cleaning &amp; Restoration">污垢剥离与修复</h2><div>
       <a href="./games/laser-rust/">
         <img src="./covers/laser-rust.webp" width="460" height="237" alt="">
@@ -89,28 +117,7 @@
         <p data-en="Scrape the empty comb off the eaves.">刮下六角巢房，清理木檐</p>
       </a></div></section></article>
   <script>
-    const button = document.getElementById('language')
-    const description = document.querySelector('meta[name=description]')
-    const zh = description.content
-    let en = false
-    try { en = localStorage.getItem('cozygm.language') === 'en' } catch {}
-    function translate() {
-      document.documentElement.lang = en ? 'en' : 'zh-CN'
-      document.title = en ? 'CozyGM · Game Library' : 'CozyGM · 在线 3D 解压游戏合集'
-      description.content = en ? 'Play 15 relaxing 3D cleaning games in your browser.' : zh
-      for (const label of document.querySelectorAll('[data-en]')) {
-        label.dataset.zh ??= label.textContent
-        label.textContent = en ? label.dataset.en : label.dataset.zh
-      }
-      button.title = en ? '简体中文' : 'English'
-      button.setAttribute('aria-label',button.title)
-      button.textContent = en ? '中' : 'EN'
-    }
-    button.onclick = () => {
-      en = !en
-      try { localStorage.setItem('cozygm.language',en ? 'en' : 'zh-CN') } catch {}
-      translate()
-    }
-    translate()
+    labels = document.querySelectorAll('[data-en]')
+    if (en) translate()
   </script>
 </body></html>
