@@ -12,7 +12,7 @@
   <header><div class="brand">Cozy<span>GM</span></div><h1 data-en="Game Library">解压游戏合集</h1>
     <button id="language" type="button" class="language" disabled>EN</button>
   </header>
-  <script>
+  <script data-cfasync="false">
     const button = document.getElementById('language')
     const description = document.querySelector('meta[name=description]')
     const zh = description.content
@@ -116,7 +116,7 @@
         <span data-en="Wasp Nest Removal">马蜂窝清理</span>
         <p data-en="Scrape the empty comb off the eaves.">刮下六角巢房，清理木檐</p>
       </a></div></section></article>
-  <script>
+  <script data-cfasync="false">
     labels = document.querySelectorAll('[data-en]')
     if (en) translate()
   </script>
