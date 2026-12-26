@@ -7,9 +7,9 @@
     <meta name="description" content="马蹄修整 · 沿蹄壁刷泥，避开蹄叉低角度推削。青圈提示遗漏的角质。对准鼓包完成模拟引流，擦净残液后敷护。">
     <title>马蹄修整 · CozyGM 解压游戏</title>
     <link rel="icon" href="data:,">
-    <script type="module" crossorigin src="./assets/index-DNpFABSN.js"></script>
+    <script type="module" crossorigin src="./assets/index-DNIYcHdi.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/shaders-D7A5D6J_.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-B5wrW3Vh.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CZNw5vFE.css">
   </head>
   <body>
     <header>
@@ -19,7 +19,7 @@
         <i data-icon="layout-grid"></i>游戏合集<i data-icon="chevron-down"></i>
       </button>
       <div id="assessment" hidden>
-        <div>试岗 <strong id="remaining">100</strong> 分</div>
+        <div>质量 <strong id="remaining">100</strong> 分</div>
         <div id="health"><i></i></div>
       </div>
       <nav aria-label="游戏设置">
@@ -35,6 +35,9 @@
         </button>
       </nav>
     </header>
+    <button id="usage" aria-haspopup="dialog" hidden>
+      <span id="model"></span><span id="consumption"></span><b aria-hidden="true">›</b>
+    </button>
     <main>
       <canvas id="surface" aria-label="马蹄修整"></canvas>
       <div id="aim" hidden></div>
@@ -126,14 +129,23 @@
         <button class="primary close" id="start-trial" autofocus>开始试岗 →</button>
       </section>
     </dialog>
+    <dialog id="resources" aria-labelledby="usage-title">
+      <button class="close icon" aria-label="关闭"><i data-icon="x"></i></button>
+      <h2 id="usage-title"></h2>
+      <section id="budget" class="ledger"></section>
+      <p id="rates"></p>
+      <h3 id="spec-title"></h3>
+      <p id="basis"></p>
+      <dl id="models"></dl>
+    </dialog>
     <dialog id="guide" aria-labelledby="guide-title">
       <button class="close icon" aria-label="关闭"><i data-icon="x"></i></button>
       <button class="language" type="button">EN</button>
       <h2 id="guide-title">操作指南</h2>
       <p id="guide-info">沿蹄壁刷泥，避开蹄叉低角度推削。青圈提示遗漏的角质。对准鼓包完成模拟引流，擦净残液后敷护。</p>
       <p id="zones-guide">每步可随时切区。右上角显示整道工序的进度，各区达标后统一换工具。换步时自动保存，重玩会清空本轮存档。点「清理前」对比原貌。</p>
-      <p>跟随青圈扫动，检查和按压需在圈内短暂停留。满 100% 后可继续加工，或点「下一步」换工具。补齐黄圈可免扣分，最后点「提交考核」。</p>
-      <p>力度条白线表示实际受力，绿色为适宜区间。加力、停留或反复扫过会增加局部深度，超过 100% 容易留下瑕疵。各工序的痕迹会累积到成品。</p>
+      <p>跟随青圈扫动，检查和按压需在圈内短暂停留。满 100% 后可继续加工，或点「下一步」换工具。黄圈可选补做，最后点「提交考核」。</p>
+      <p>力度条白线表示实际受力，绿色为适宜区间。硬工具反复磨削会伤表面，正常喷水只计资源。点顶部型号查看消耗与预算。</p>
       <p>鼠标移到工件上即可预览工具。按住鼠标中键（滚轮）固定工具落点，左右拖动转向，上拖抬高工具，下拖贴近表面。松开后保留角度，按左键开始加工。箭头指向推拉方向。</p>
       <dl>
         <div><dt id="guide-game"></dt><dd>左键或单指按住拖动</dd></div>
@@ -187,6 +199,10 @@
         <b>老板评语</b>
         <p id="boss"></p>
         <p id="merit"></p>
+      </section>
+      <section id="efficiency" hidden>
+        <strong id="breakdown"></strong>
+        <div id="bill" class="ledger"></div>
       </section>
       <p id="costs"></p>
       <div id="deductions"></div>
