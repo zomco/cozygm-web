@@ -7,9 +7,9 @@
     <meta name="description" content="鼻结石清理 · 检查后从结石中心按下，顺着箭头缓拉。较大的结石需要拉得更远，滑脱后减力重夹。冲净残屑后逐圈复查。">
     <title>鼻结石清理 · CozyGM 解压游戏</title>
     <link rel="icon" href="data:,">
-    <script type="module" crossorigin src="./assets/index-DmkC59XI.js"></script>
+    <script type="module" crossorigin src="./assets/index-DnursaR3.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/shaders-D7A5D6J_.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-hhrOv_dt.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-Cu7m6Vt_.css">
   </head>
   <body>
     <header>
@@ -23,6 +23,7 @@
         <div id="health"><i></i></div>
       </div>
       <nav aria-label="游戏设置">
+        <button id="language" class="language" type="button">EN</button>
         <button id="fullscreen" class="icon" title="全屏" aria-label="全屏">
           <i data-icon="maximize"></i><i data-icon="minimize"></i>
         </button>
@@ -42,11 +43,20 @@
       <section class="title">
         <h1 id="game-title">鼻结石清理</h1>
         <p id="hint" aria-live="polite">夹住鼻腔内的结石，向外拖出</p>
-        <div id="inspection" hidden>
-          <span id="fault-label"></span>
+      </section>
+      <aside id="inspection" hidden>
+        <div id="fault-details" aria-live="polite">
+          <strong id="fault-label"></strong>
+          <span id="fault-place"></span>
+          <span id="fault-tip"></span>
+        </div>
+        <div class="fault-actions">
+          <button id="prev-issue" aria-label="上一项">‹</button>
+          <span id="fault-page"></span>
+          <button id="next-issue" aria-label="下一项">›</button>
           <button id="review-back">返回评分</button>
         </div>
-      </section>
+      </aside>
       <section class="progress">
         <div><span id="stage">清洁进度</span><strong><output id="percent">0</output><small>%</small></strong></div>
         <div id="meter" role="progressbar" aria-label="清洁进度" aria-valuenow="0"><div></div></div>
@@ -105,6 +115,7 @@
       </section>
     </main>
     <dialog id="trial" aria-labelledby="job">
+      <button class="language" type="button">EN</button>
       <img id="scene-cover" alt="">
       <section>
         <div id="invitation"></div>
@@ -117,6 +128,7 @@
     </dialog>
     <dialog id="guide" aria-labelledby="guide-title">
       <button class="close icon" aria-label="关闭"><i data-icon="x"></i></button>
+      <button class="language" type="button">EN</button>
       <h2 id="guide-title">操作指南</h2>
       <p id="guide-info">检查后从结石中心按下，顺着箭头缓拉。较大的结石需要拉得更远，滑脱后减力重夹。冲净残屑后逐圈复查。</p>
       <p id="zones-guide">每步可随时切区。右上角显示整道工序的进度，各区达标后统一换工具。换步时自动保存，重玩会清空本轮存档。点「清理前」对比原貌。</p>
@@ -164,6 +176,7 @@
       </div>
     </dialog>
     <dialog id="complete" aria-labelledby="win-title">
+      <button class="language" type="button">EN</button>
       <p id="result-job"></p>
       <h2 id="win-title"></h2>
       <div class="result"><strong id="score"></strong> 分</div>
